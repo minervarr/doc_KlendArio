@@ -1,0 +1,31 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building, Testing and Changes}
+\section{Getting the Sources}
+Clone the repository and fetch every submodule, including the font engine's own:
+\begin{verbatim}
+git clone --recurse-submodules https://github.com/minervarr/Klend-ario
+\end{verbatim}
+If the clone already exists, run \texttt{git submodule update --init --recursive}.
+
+\section{Build and Test}
+The build uses CMake and Ninja. The window needs the Vulkan headers, the Slang compiler (\texttt{slangc}), and the Wayland and xkbcommon development files; without them leave \texttt{KLEND\_BUILD\_GUI} off and only the core, the tools and their tests are built.
+\begin{verbatim}
+cmake -G Ninja -S . -B build -DCMAKE_BUILD_TYPE=Debug -DKLEND_BUILD_GUI=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+\end{verbatim}
+The tests are plain \texttt{assert} programs and exist only in Debug builds. The suite has 37 tests of the application. The font engine registers seven more (named \texttt{vfe\_*}); five of them report \emph{skipped} unless \texttt{VFE\_TEST\_FONTS\_DIR} names a folder with its test fonts.
+
+\section{Building the Package}
+From the repository root, run \texttt{makepkg -f} inside \texttt{packaging/arch}. The package is built from the local checkout, submodules included, so it works before anything is pushed. Set \texttt{KLEND\_SRC} to build another checkout.
+
+\section{Changes of 2026-12-19}
+\begin{itemize}
+  \item The \texttt{vk\_canvas} submodule moved from 6292ecef to 959e32f. The font engine became a separate submodule at \texttt{libs/firstparty/framework/vulkan\_font\_engine}, pinned at c7e514a.
+  \item The GUI build sets \texttt{FONT\_ENGINE\_DIR} and links \texttt{vk\_canvas\_engine}, \texttt{vk\_canvas\_text} and \texttt{vk\_canvas\_ui} instead of \texttt{vk\_canvas\_core}.
+  \item Shader lists follow the move: the composite, tiling and coverage shaders compile from \texttt{vk\_canvas/shaders\_src}; only the \texttt{msdf\_*} and \texttt{glyph\_*} shaders come from the font engine.
+  \item Text calls go through \texttt{TextCanvas::of(canvas)}. \texttt{useMsdf} became \texttt{useTextAtlas}, \texttt{initMsdf} became \texttt{vce::uploadTextAtlas}, and \texttt{msdfReady} became \texttt{vce::textAtlasReady}. The \texttt{Canvas} constructor no longer takes a font. The host bake loop was deleted: \texttt{draw()} bakes missing sizes and \texttt{takeTextAtlasBaked()} schedules one more frame.
+  \item The outline-font fallback was removed. The font engine reads fonts through its own reader; the window wraps the host's reader with \texttt{VfeAssets}, and the headless tools use \texttt{vfe::FileByteReader}.
+  \item The window's loop also consumes the host's frame request, except for its own poll tick, so it still draws only on demand.
+  \item The Arch package recipe (\texttt{packaging/arch/PKGBUILD}) and this manual were added. Android remains deferred.
+\end{itemize}

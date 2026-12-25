@@ -1,0 +1,23 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{What Klend-ario Is and How to Install It}
+Klend-ario is a weekly calendar that keeps your data on your own computer \parencite{klendario2026}. Your events are stored in a single encrypted database file. The program never needs an account or a network connection to show your week.
+
+\section{What You Get}
+The package installs four programs that share the same database:
+\begin{itemize}
+  \item \texttt{klend-ario}, the weekly window. It opens at 1280 by 720 pixels and shows seven days, the current time, public holidays, and a form to create, change or delete an event.
+  \item \texttt{klend\_ario\_cli}, a command-line tool for people who prefer the terminal.
+  \item \texttt{klend\_ario\_mcp\_server}, a server that lets an AI assistant read and edit the calendar.
+  \item \texttt{klend\_ario\_alarmd}, a background program that shows desktop notifications for alarms.
+\end{itemize}
+
+\section{Installing From the Package}
+Klend-ario is delivered as an Arch Linux package named \texttt{klend-ario-0.1.0-1-x86\_64.pkg.tar.zst}. To install it, double-click the file in your software installer, or open it with your package manager's graphical front end and press Install. Afterwards, open \textit{Klend-ario} from the application menu. Nothing else has to be configured: the fonts and graphics programs the window needs are inside the package, and the database is created the first time you start the program.
+
+The window needs a Wayland desktop and a graphics card with Vulkan support. If the window cannot start it shows an error message that names the problem.
+
+\section{Using the Weekly Window}
+The window draws a frame only when something changes. If you leave it alone, it uses no processor time and no graphics power. A frame is drawn when you press a key, move or click the mouse, resize the window, or when the clock or the database says that something visible changed. Pressing F12 saves a screenshot. Pressing Escape once clears the selection; pressing it again closes the window.
+
+\section{Where Your Data Lives}
+The database is stored in the program's state folder, not next to the program and not in your Documents folder. The program never creates your personal folders (Music, Pictures, Downloads, Documents). To open an encrypted database from the command line, pass a key file or set the variable \texttt{KLEND\_ARIO\_KEY}.

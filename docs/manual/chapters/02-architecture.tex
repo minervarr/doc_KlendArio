@@ -1,0 +1,24 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}
+\section{Layers}
+The source is split so that the calendar logic never learns about windows.
+\begin{itemize}
+  \item \texttt{core/} is portable C++17 with no operating-system code. It owns the database, events, queries and holidays. Holidays come from the \texttt{pe-holiday-calc} submodule.
+  \item \texttt{cli/}, \texttt{mcp/}, \texttt{alarm/} and \texttt{gui/} are frontends. They link the core; the core never links them.
+  \item \texttt{gui/} has a pure half (\texttt{klend\_ario\_view}: layout, local days, theme and a list of draw operations) that is tested without a graphics card, and a window half (\texttt{klend\_ario\_gui}) that maps those operations to the canvas library.
+\end{itemize}
+Time is stored as Unix seconds in UTC, and a day is the half-open interval from 0 to 86,400 seconds; local time zones are only used for display.
+
+\section{Third-Party and Framework Parts}
+Drawing, windows and text come from two sibling libraries, each pinned as its own git submodule under \texttt{libs/firstparty/framework/}.
+\begin{itemize}
+  \item \texttt{Vk\_Canvas\_Lb\_LAW}, commit 959e32f \parencite{vkcanvas2026}: the canvas, the Wayland window and the application shell.
+  \item \texttt{vulkan\_font\_engine}, commit c7e514a \parencite{vfe2026}: font loading and glyph atlases. It is no longer nested inside the canvas library, so the application adds it as its own submodule and tells the build where it is with \texttt{FONT\_ENGINE\_DIR}. It brings its own submodules, FreeType and msdfgen.
+\end{itemize}
+The application links \texttt{vk\_canvas\_engine} (shapes and graphics), \texttt{vk\_canvas\_text} (text) and \texttt{vk\_canvas\_ui} (widgets) explicitly; the old umbrella target \texttt{vk\_canvas\_core} is no longer used.
+
+\section{How Text Is Drawn}
+The framework offers three text paths. Klend-ario uses the \emph{Sharp} path: a \texttt{RasterFont} bakes each glyph once per size into an atlas, and every frame draws one textured quad per glyph. The scene collects the characters and sizes it needs before it measures any text, because the width of a missing glyph would be zero. The font is handed to \texttt{vce::uploadTextAtlas} as a non-const object, so a size nobody predicted is baked inside \texttt{draw()}; when that happens the window schedules exactly one extra frame. There is no fallback outline font any more: if \texttt{fonts/ui/ui.otf} is missing, the window reports a broken installation and stops.
+
+\section{Drawing Only When Needed}
+The window loop blocks in the host's \texttt{pump()} until an event arrives and draws only when a frame was requested. Input, resize and expose events request a frame through the window's callbacks; the one-second poll timer asks the refresh policy whether the now-line or the data changed, and draws only if so. The host also reports a wanted frame for every timer tick; the window honours that report for any other cause but does not treat its own poll tick as a repaint. Presentation uses FIFO (vsync), which is the framework's default.

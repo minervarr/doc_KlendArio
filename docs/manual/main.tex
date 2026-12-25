@@ -1,0 +1,36 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+% Preamble: title page data. The class prints it with \maketitle.
+% Title: Title Case, bold, on the title page.
+\title{Klend-ario: User and Developer Manual}
+% Author(s): one \author per person.
+\author{Minervarr}
+% Affiliation: department and institution.
+\affiliation{Klend-ario project}
+% Kind of document: free text (Doctoral Dissertation, Master's Thesis, Technical Report...).
+\documenttype{Technical Report}
+% Any extra line for the title page: submission statement, degree, committee...
+\submissionnote{Version 0.1.0, framework migration of 2026-12-19}
+\duedate{2026-12-19}
+% Abstract: optional in student papers, required in manuscripts.
+
+\begin{document}
+\maketitle
+% Front matter, in this order: dedication, acknowledgments, abstract, contents and lists.
+\begin{abstract}
+Klend-ario is a private personal calendar for Linux. Everything lives in one encrypted local database; the weekly window, the command-line tool, the MCP server and the alarm daemon all read the same file. This manual explains how to install the package, how the program is built from its parts, how to build and test it from source, and what changed when the application moved to the refactored Vulkan canvas framework on 2026-12-19.
+\end{abstract}
+\tableofcontents
+
+% One file per chapter, in chapters/. \include starts each chapter on a new page.
+\include{chapters/01-overview}
+\include{chapters/02-architecture}
+\include{chapters/03-build}
+
+% The reference list, built by biber from refs.bib. 
+\printreferences
+
+\end{document}
