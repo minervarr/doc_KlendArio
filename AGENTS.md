@@ -5,7 +5,7 @@ with no history and nothing nested between them:
 
 | Old path (original repository) | New location |
 |---|---|
-| `CMakeLists.txt`, `core/{CMakeLists.txt,include,sql,src}`, `cli/{CMakeLists.txt,src}`, `gui/{CMakeLists.txt,src}`, `mcp/{CMakeLists.txt,src}`, `alarm/{CMakeLists.txt,src}`, `libs/thirdparty/sqlite3mc`, `packaging/arch/PKGBUILD`, `scripts/` (build tool, without `scripts/tests`), `.gitignore`, submodules `libs/firstparty/archive_engine` (now `src_ArchiveEngine`), `libs/firstparty/pe-holiday-calc`, `assets/fonts` | `src_KlendArio` (same paths) |
+| `CMakeLists.txt`, `core/{CMakeLists.txt,include,sql,src}`, `cli/{CMakeLists.txt,src}`, `gui/{CMakeLists.txt,src}`, `mcp/{CMakeLists.txt,src}`, `alarm/{CMakeLists.txt,src}`, `libs/thirdparty/sqlite3mc`, `packaging/arch/PKGBUILD`, `scripts/` (build tool, without `scripts/tests`), `.gitignore`, submodules `libs/firstparty/archive_engine` (now `src_ArchiveEngine`), `libs/firstparty/pe-holiday-calc` (now `https://github.com/minervarr/src_PeHolidayCalc.git`; its 7 suites moved to `test_PeHolidayCalc` and are registered by `test_KlendArio` through `PEH_TEST_DIR`), `assets/fonts` | `src_KlendArio` (same paths) |
 | `core/tests`, `cli/tests`, `gui/tests`, `mcp/tests`, `alarm/tests`, `gui/tools/*`, `demo/*.py`, `scripts/tests`, `cmake/TestHelpers.cmake` | `test_KlendArio` (same relative paths; root `CMakeLists.txt` builds everything and registers the 37 ctest tests) |
 | `README.md`, `ROADMAP.md`, `AGENTS.md`, `merged.md`, `manifest.json`, `opencode.jsonc`, `essentialAgent/`, `docs/manual/`, `android/README.md`, `demo/README.md`, `gui/README.md`, `mcp/README.md` | `doc_KlendArio` (same paths) |
 | `git_wrapper` (binary) | not in any repository: use the installed `git_wrapper` (it has its own repository, `git_Wrapper`) |
@@ -42,7 +42,7 @@ The non-negotiables, so they apply even before you read further:
   CTest, Debug-only.
 - **Errors are `arc::Result<T>` values**, not exceptions across modules.
 - **Holidays come from `pe_holiday_calc`** — the first-party submodule at
-  `libs/firstparty/pe-holiday-calc`. Core exposes them through
+  `libs/firstparty/pe-holiday-calc` (`https://github.com/minervarr/src_PeHolidayCalc.git`). Core exposes them through
   `klend_ario/holidays.hh` and adapts `std::optional` to `arc::Result`; never
   duplicate date math, and never edit the submodule from the parent.
 - **Desktop-first** — Linux is the only active platform; Android is deferred,

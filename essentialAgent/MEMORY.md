@@ -91,7 +91,7 @@ These were decided for this repository specifically, on top of `merged.md`:
 | Startup directories | `arc::fs::ensureLayout(layout, LayoutScope::App)` creates only `state`/`cache`/`config`/`data`. The user's `Music`/`Downloads`/`Pictures`/`Documents` are resolved from `user-dirs.dirs` and never created implicitly |
 | Error type | `arc::Result<T>` / `arc::Error` from `arc_util` |
 | `archive_engine` | git submodule at `libs/firstparty/archive_engine` |
-| `pe-holiday-calc` | git submodule at `libs/firstparty/pe-holiday-calc` (Codeberg, pinned to the child's `master`); first-party C++17 holiday library, built with `add_subdirectory` (tests ON, example OFF). `klend_ario_core` links `pe_holiday_calc`; `core/src/holidays.cc` adapts its `std::optional` answers to `arc::Result` behind `core/include/klend_ario/holidays.hh` |
+| `pe-holiday-calc` | git submodule at `libs/firstparty/pe-holiday-calc` (originally Codeberg `pe-holiday-calc`; now `https://github.com/minervarr/src_PeHolidayCalc.git`, pinned to its `HEAD`); first-party C++17 holiday library, built with `add_subdirectory` (library only; its 7 suites live in `test_PeHolidayCalc` and are registered by `test_KlendArio`). `klend_ario_core` links `pe_holiday_calc`; `core/src/holidays.cc` adapts its `std::optional` answers to `arc::Result` behind `core/include/klend_ario/holidays.hh` |
 | Tests | plain `assert()` binaries, registered with **CTest** |
 | CLI parsing | hand-rolled, `std::string_view` + `std::vector`, std-only |
 | CLI output | **text/table/json/csv/tsv**; rendering is pure (`cli/src/format.cc`), so the bytes are tested. `--json` remains an alias for `--format json` |
