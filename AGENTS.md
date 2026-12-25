@@ -5,18 +5,18 @@ with no history and nothing nested between them:
 
 | Old path (original repository) | New location |
 |---|---|
-| `CMakeLists.txt`, `core/{CMakeLists.txt,include,sql,src}`, `cli/{CMakeLists.txt,src}`, `gui/{CMakeLists.txt,src}`, `mcp/{CMakeLists.txt,src}`, `alarm/{CMakeLists.txt,src}`, `libs/thirdparty/sqlite3mc`, `packaging/arch/PKGBUILD`, `scripts/` (build tool, without `scripts/tests`), `.gitignore`, submodules `libs/firstparty/archive_engine` (now `src_ArchiveEngine`), `libs/firstparty/pe-holiday-calc` (now `https://github.com/minervarr/src_PeHolidayCalc.git`; its 7 suites moved to `test_PeHolidayCalc` and are registered by `test_KlendArio` through `PEH_TEST_DIR`), `assets/fonts` | `src_KlendArio` (same paths) |
-| `core/tests`, `cli/tests`, `gui/tests`, `mcp/tests`, `alarm/tests`, `gui/tools/*`, `demo/*.py`, `scripts/tests`, `cmake/TestHelpers.cmake` | `test_KlendArio` (same relative paths; root `CMakeLists.txt` builds everything and registers the 37 ctest tests) |
-| `README.md`, `ROADMAP.md`, `AGENTS.md`, `merged.md`, `manifest.json`, `opencode.jsonc`, `essentialAgent/`, `docs/manual/`, `android/README.md`, `demo/README.md`, `gui/README.md`, `mcp/README.md` | `doc_KlendArio` (same paths) |
+| `CMakeLists.txt`, `core/{CMakeLists.txt,include,sql,src}`, `cli/{CMakeLists.txt,src}`, `gui/{CMakeLists.txt,src}`, `mcp/{CMakeLists.txt,src}`, `alarm/{CMakeLists.txt,src}`, `libs/thirdparty/sqlite3mc`, `packaging/arch/PKGBUILD`, `scripts/` (build tool, without `scripts/tests`), `.gitignore`, submodules `libs/firstparty/archive_engine` (now `src-archive-engine`), `libs/firstparty/pe-holiday-calc` (now `https://github.com/minervarr/src_PeHolidayCalc.git`; its 7 suites moved to `test_PeHolidayCalc` and are registered by `test-klendario` through `PEH_TEST_DIR`), `assets/fonts` | `src-klendario` (same paths) |
+| `core/tests`, `cli/tests`, `gui/tests`, `mcp/tests`, `alarm/tests`, `gui/tools/*`, `demo/*.py`, `scripts/tests`, `cmake/TestHelpers.cmake` | `test-klendario` (same relative paths; root `CMakeLists.txt` builds everything and registers the 37 ctest tests) |
+| `README.md`, `ROADMAP.md`, `AGENTS.md`, `merged.md`, `manifest.json`, `opencode.jsonc`, `essentialAgent/`, `docs/manual/`, `android/README.md`, `demo/README.md`, `gui/README.md`, `mcp/README.md` | `doc-klendario` (same paths) |
 | `git_wrapper` (binary) | not in any repository: use the installed `git_wrapper` (it has its own repository, `git_Wrapper`) |
 
 Build and test everything from the test repository:
-`cmake -S test_KlendArio -B build -G Ninja && cmake --build build && ctest --test-dir build`
+`cmake -S test-klendario -B build -G Ninja && cmake --build build && ctest --test-dir build`
 (add `-DKLEND_BUILD_GUI=ON` for the window, `klend_ario_capture` and `klend_ario_edit_bench`).
-The application alone: `cmake -S src_KlendArio -B build -G Ninja` (submodules checked out).
+The application alone: `cmake -S src-klendario -B build -G Ninja` (submodules checked out).
 Where the text below says `build/cli/...`, with the test repository the binaries are under `build/klend_src/...`;
-commands such as `ctest` or the targets `*_test` are now run from `test_KlendArio`. The engines (Vk canvas,
-font engine) are the sibling repositories `src_VkCanvasLbLaw` and `src_VulkanFontEngine` (override with
+commands such as `ctest` or the targets `*_test` are now run from `test-klendario`. The engines (Vk canvas,
+font engine) are the sibling repositories `src-vulkan-canvas-engine` and `src-vulkan-font-engine` (override with
 `-DVK_CANVAS_DIR=` / `-DFONT_ENGINE_DIR=`). The text below is historical and has not been rewritten.
 
 ---
