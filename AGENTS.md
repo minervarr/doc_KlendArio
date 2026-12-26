@@ -1,3 +1,7 @@
+# LAYOUT UPDATE 2026-12-26 (read before the table below)
+
+Applied after the split table below: `core/` was flattened into the root of `src_Klendario` (`core/include` -> `include`, `core/src` -> `src`, `core/sql` -> `sql`; the target is still `klend_ario_core`, defined in the root `CMakeLists.txt`). `cli/{CMakeLists.txt,src}` and `mcp/{CMakeLists.txt,src}` (developer front ends) moved to `test_Klendario/cli` and `test_Klendario/mcp`. The submodule `libs/firstparty/archive_engine` is now `libs/firstparty/src_ArchiveEngine` (library flattened, no `core/`). `src_Klendario/ESSENCE.tex` states the boundary. Build output of the CLI/MCP is under `build/cli`, `build/mcp` of `test_Klendario`. This file and the other Markdown documents are still Markdown: converting them to `.tex` is a pending proposal.
+
 # SPLIT LAYOUT (read first)
 
 This project (originally one repository, `Klend-ario`) is now split into three sibling repositories,
